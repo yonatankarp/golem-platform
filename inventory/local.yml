@@ -41,6 +41,9 @@ all:
     # stays for the light repositories.
     github_runner_target_max:
       yonatankarp/the-stack: 3
+      # The nightly book run (re-roll-books' test-books workflow): one long job,
+      # hours on the spare CPU at most, never more than one slot.
+      yonatankarp/re-roll-books: 1
     # Of those three, one is main's gate and the nightly's alone (the-stack#1007):
     # pull-request gates waiting on the gate lock held all three for hours on
     # 2026-11-20. Its jobs ask for golem-pr or golem-main beside golem.
@@ -50,6 +53,7 @@ all:
         golem-main: 1
     github_runner_targets:
       - yonatankarp/before-dark
+      - yonatankarp/re-roll-books
       - yonatankarp/the-stack
     # The NAS's tailnet IP, not its MagicDNS name: golem resolves through the
     # router, so neither golem nor its containers can resolve *.ts.net.
